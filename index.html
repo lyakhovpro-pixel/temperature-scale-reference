@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Temperature Scale Reference — Celsius, Fahrenheit, Kelvin and Rankine</title>
+  <meta name="description" content="An auditable temperature conversion reference with affine formulas, exact scale relationships, worked checks and a browser calculator.">
+  <meta name="robots" content="index,follow">
+  <style>
+    :root{color-scheme:light;--ink:#172033;--muted:#596579;--accent:#a33418;--line:#d8e0ea;--soft:#f6f3ef;--code:#fff8ef}*{box-sizing:border-box}body{margin:0;font:17px/1.65 system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:#fff}main{max-width:920px;margin:auto;padding:48px 22px 80px}h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.08;margin:.2em 0}h2{margin-top:2em}p{max-width:76ch}.lead{font-size:1.2rem;color:var(--muted)}.card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:22px;margin:28px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}label{display:block;font-weight:650}input,select{width:100%;margin-top:6px;padding:12px;border:1px solid #aeb9c7;border-radius:8px;font:inherit}.result{font-size:1.35rem;font-weight:750;margin-top:18px}table{border-collapse:collapse;width:100%;margin:24px 0}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--soft)}code{background:var(--code);padding:.12em .35em;border-radius:4px}a{color:var(--accent)}footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted)}@media(max-width:600px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<main>
+  <p>Open measurement reference</p>
+  <h1>Temperature scale conversion</h1>
+  <p class="lead">A compact reference for converting Celsius, Fahrenheit, kelvin and Rankine while preserving the offset as well as the scale.</p>
+
+  <section class="card" aria-labelledby="calculator-title">
+    <h2 id="calculator-title">Temperature calculator</h2>
+    <div class="grid">
+      <label>Value<input id="value" type="number" value="20" step="any"></label>
+      <label>From<select id="from"></select></label>
+      <label>To<select id="to"></select></label>
+    </div>
+    <p class="result" id="result" aria-live="polite"></p>
+  </section>
+
+  <h2>Why temperature is different</h2>
+  <p>Most unit conversions need only a multiplier. Temperature scales also have different zero points, so they require an affine transform: apply both an offset and a scale factor. Multiplying 20 °C by 9/5 without adding 32 is therefore incorrect.</p>
+
+  <h2>Direct formulas</h2>
+  <table>
+    <thead><tr><th>Conversion</th><th>Formula</th><th>Reference check</th></tr></thead>
+    <tbody>
+      <tr><td>Celsius to kelvin</td><td><code>K = °C + 273.15</code></td><td>0 °C = 273.15 K</td></tr>
+      <tr><td>Kelvin to Celsius</td><td><code>°C = K − 273.15</code></td><td>273.15 K = 0 °C</td></tr>
+      <tr><td>Celsius to Fahrenheit</td><td><code>°F = °C × 9/5 + 32</code></td><td>100 °C = 212 °F</td></tr>
+      <tr><td>Fahrenheit to Celsius</td><td><code>°C = (°F − 32) × 5/9</code></td><td>32 °F = 0 °C</td></tr>
+      <tr><td>Kelvin to Rankine</td><td><code>°R = K × 9/5</code></td><td>273.15 K = 491.67 °R</td></tr>
+      <tr><td>Rankine to kelvin</td><td><code>K = °R × 5/9</code></td><td>0 °R = 0 K</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Worked check</h2>
+  <p>To convert 68 °F to Celsius, subtract 32 to obtain 36, then multiply by 5/9. The result is 20 °C. Reversing the calculation gives <code>20 × 9/5 + 32 = 68 °F</code>, confirming the transform.</p>
+
+  <h2>Absolute zero and temperature intervals</h2>
+  <p>Absolute zero is 0 K, −273.15 °C, 0 °R and −459.67 °F. Temperature <em>differences</em> do not use the zero-point offset: a change of 1 °C equals a change of 1 K, while a change of 1 °F equals a change of 1 °R and 5/9 K.</p>
+
+  <h2>Precision guidance</h2>
+  <p>Keep the exact fractions 9/5 and 5/9 during calculation, and round only the reported result. Do not write a degree symbol with kelvin: the unit name is kelvin and the symbol is K.</p>
+
+  <h2>More temperature conversions</h2>
+  <p>For additional scales, localized definitions and quick calculations, use the <a href="https://unitconv.online/temperature/">UnitConv temperature converter</a>.</p>
+
+  <footer>Educational reference prepared by UnitConv. For regulated or safety-critical work, follow the measurement conventions and uncertainty requirements of the applicable standard.</footer>
+</main>
+<script type="module" src="./temperature.js"></script>
+</body>
+</html>

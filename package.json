@@ -1,0 +1,11 @@
+{
+  "name": "temperature-scale-reference",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Auditable Celsius, Fahrenheit, kelvin and Rankine conversion reference",
+  "scripts": {
+    "test": "node test.js"
+  },
+  "license": "MIT"
+}
